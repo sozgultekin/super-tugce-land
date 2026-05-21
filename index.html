@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Süper Tuğçe Land 🍄</title>
+  <!-- Google Fonts for Retro 8-bit text and modern UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="arcade-cabinet">
+    <div class="arcade-header">
+      <span class="star-icon">⭐</span>
+      <h1>SÜPER TUĞÇE LAND</h1>
+      <button id="fullscreenButton" class="retro-btn">TAM EKRAN</button>
+      <span class="heart-icon">🎂</span>
+    </div>
+
+    <div class="screen-container">
+      <div class="crt-overlay"></div>
+      <div class="scanlines"></div>
+      
+      <!-- Canvas for the Game -->
+      <canvas id="gameCanvas" width="1024" height="768" tabindex="0"></canvas>
+
+      <!-- Overlay Screen: Start / Menu -->
+      <div id="startScreen" class="overlay-screen active">
+        <div class="menu-content">
+          <h2 class="title-logo animate-pulse">SÜPER<br><span class="highlight">TUĞÇE</span><br>LAND</h2>
+          <p class="story-text">
+            Tuğçe'nin adını oluşturan gizemli harfler karanlık canavarlar tarafından kaçırıldı! 
+            Tuğçe'nin dünyaları aşarak Bowser'ın şatosuna ulaşmasına ve ismini tamamlamasına yardım et!
+          </p>
+          <div class="character-select">
+            <p class="select-label">Karakterini Seç:</p>
+            <div class="select-options">
+              <button id="selectTugce" class="btn select-btn active">
+                <span class="sprite-preview tugce-preview"></span>
+                Tuğçe (Tuçi)
+              </button>
+              <button id="selectMario" class="btn select-btn">
+                <span class="sprite-preview mario-preview"></span>
+                Mario
+              </button>
+            </div>
+          </div>
+          <button id="startButton" class="btn action-btn neon-pulse">OYUNU BAŞLAT (ENTER)</button>
+          <div class="instructions">
+            <p>⌨️ Yön Tuşları / WASD: Hareket</p>
+            <p>⌨️ Boşluk / SPACE / W: Zıplama</p>
+            <p>⌨️ Shift / Z: Hızlı Koşma / Ateş Topu (Ateş Çiçeği varken)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlay Screen: Game Over -->
+      <div id="gameOverScreen" class="overlay-screen">
+        <div class="menu-content">
+          <h2 class="game-over-title">GAME OVER</h2>
+          <p class="stats-text">Toplanan Harfler: <span id="gameOverLetters" class="highlight-pink">-</span></p>
+          <button id="restartButton" class="btn action-btn">TEKRAR DENE</button>
+        </div>
+      </div>
+
+      <!-- Overlay Screen: Victory Card -->
+      <div id="victoryScreen" class="overlay-screen">
+        <div class="victory-card">
+          <div class="confetti-container"></div>
+          <div class="card-header">
+            <span class="heart-pulse">⭐</span>
+            <h3>İYİ Kİ DOĞDUN TUĞÇE! 🎂</h3>
+            <span class="heart-pulse">⭐</span>
+          </div>
+          <div class="card-body">
+            <p class="victory-main">Süper Tuğçe Bütün Harfleri Kurtararak İsmini Tamamladı! 🎉</p>
+            <div class="collected-name-display">
+              <span class="letter-box">T</span>
+              <span class="letter-box">U</span>
+              <span class="letter-box">Ğ</span>
+              <span class="letter-box">Ç</span>
+              <span class="letter-box">E</span>
+            </div>
+            <div class="romantic-message">
+              <p>Canım Tuğçe'm,</p>
+              <p>Seninle geçen her an, Mario'nun en sevdiği prensesi kurtardığı andan çok daha değerli ve özel. Hayatımın en güzel macerası seninle olmak. Kalbimin prensesi, seni çok seviyorum! 💖</p>
+              <p class="signature">— Senin Süper Tesisatçın 😉</p>
+            </div>
+            <button id="playAgainButton" class="btn action-btn">Sonsuz Modda Oyna</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Virtual Controller -->
+    <div class="mobile-controls">
+      <div class="dpad">
+        <button id="btnLeft" class="ctrl-btn">◀</button>
+        <div class="dpad-vertical">
+          <button id="btnUp" class="ctrl-btn">▲</button>
+          <button id="btnDown" class="ctrl-btn">▼</button>
+        </div>
+        <button id="btnRight" class="ctrl-btn">▶</button>
+      </div>
+      <div class="action-buttons">
+        <button id="btnShoot" class="ctrl-btn action-b">B</button>
+        <button id="btnJump" class="ctrl-btn action-a">A</button>
+      </div>
+    </div>
+
+    <div class="arcade-footer">
+      <p>🎯 INSERT COIN | FREE PLAY 🎯</p>
+    </div>
+  </div>
+
+  <!-- Audio, Assets and Game Logic -->
+  <script src="audio.js"></script>
+  <script src="assets.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

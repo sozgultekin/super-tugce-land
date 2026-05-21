@@ -1,0 +1,11 @@
+{
+  "name": "super-tugce-land",
+  "version": "1.0.0",
+  "description": "Retro platformer Mario game customized for Tuğçe",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y http-server -p 3000 -c-1"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
